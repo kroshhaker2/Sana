@@ -2,9 +2,10 @@ mod cli;
 mod core;
 mod db;
 mod models;
-mod services;
 mod morphology;
+mod services;
 mod utils;
+mod repository;
 
 fn main() {
     println!("Hello, world!");

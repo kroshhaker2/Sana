@@ -1,2 +1,2 @@
-mod lemma;
 mod finnish;
+mod lemma;
