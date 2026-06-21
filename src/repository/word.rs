@@ -6,4 +6,6 @@ pub trait WordRepository {
     async fn create(&self, word: &Word) -> anyhow::Result<()>;
 
     async fn increment_count(&self, id: i64) -> anyhow::Result<()>;
+
+    async fn delete(&self, id: i64) -> anyhow::Result<()>;
 }

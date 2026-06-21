@@ -69,6 +69,24 @@ impl WordRepository for SqliteWordRepository {
 
         Ok(())
     }
+
+    async fn delete(&self, id: i64) -> anyhow::Result<()> {
+        let result = sqlx::query(
+            r#"
+            DELETE FROM words
+            WHERE id = ?
+            "#,
+        )
+        .bind(id)
+        .execute(&self.pool)
+        .await?;
+
+        if result.rows_affected() == 0 {
+            anyhow::bail!("word with id {id} not found");
+        }
+
+        Ok(())
+    }
 }
 
 #[cfg(test)]
@@ -78,7 +96,7 @@ mod tests {
     use super::*;
 
     #[tokio::test]
-    async fn creates_reads_and_increments_word() -> anyhow::Result<()> {
+    async fn creates_reads_increments_and_deletes_word() -> anyhow::Result<()> {
         let now = SystemTime::now().duration_since(UNIX_EPOCH)?;
         let db_path = std::env::temp_dir().join(format!(
             "sana-sqlx-test-{}-{}.db",
@@ -111,6 +129,9 @@ mod tests {
             .await?
             .expect("updated word must be returned");
         assert_eq!(word.count, 1);
+
+        repo.delete(word.id).await?;
+        assert!(repo.get_by_lemma("talo").await?.is_none());
 
         pool.close().await;
         for suffix in ["", "-shm", "-wal"] {
