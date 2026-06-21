@@ -3,9 +3,9 @@ mod core;
 mod db;
 mod models;
 mod morphology;
+mod repository;
 mod services;
 mod utils;
-mod repository;
 
 fn main() {
     println!("Hello, world!");
