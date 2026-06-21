@@ -1,3 +1,2 @@
 mod schema;
-mod sqlite;
-mod repository;
+pub mod sqlite;

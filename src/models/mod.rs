@@ -3,5 +3,5 @@ mod example;
 mod tag;
 mod word;
 
-pub use word::Word;
 pub use alias::Alias;
+pub use word::Word;
